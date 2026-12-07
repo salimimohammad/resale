@@ -1,0 +1,294 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>روش پژوهش رساله</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a formal methods document for a doctoral committee
+   IDEA a research route: four stations, each answering its own numbered questions
+   PICTURE an interactive route map of the four parts; a drawn state diagram in part four
+   COLOUR white ground, ink #16151a, ultramarine lead, four part colours blue green orange violet
+   TYPE Vazirmatn 800 display + Vazirmatn 400 text
+   LAYOUT title across the top, route map full width beneath; on a phone the stations stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101117);--ink:light-dark(#16151a,#ecebf2);--soft:light-dark(#55545e,#a9a8b6);--line:light-dark(#e3e2ea,#2a2b36);--tint:light-dark(#f4f5fb,#191a24);--lead:light-dark(#1d2bd8,#8d97ff);--p1:light-dark(#2a6fd0,#6aa3f0);--p2:light-dark(#138a5e,#45c491);--p3:light-dark(#c4501f,#f08a5a);--p4:light-dark(#6250d6,#9d8ff0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{direction:rtl}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.85 Vazirmatn,Tahoma,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin-inline:auto}
+h1{font-size:clamp(30px,4.2vw,48px);line-height:1.3;font-weight:800;margin:0 0 12px;letter-spacing:0}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.35;font-weight:800;margin:0 0 10px}
+h3{font-size:21px;line-height:1.5;font-weight:700;margin:28px 0 8px}
+p{margin:0 0 14px;max-width:72ch}
+.sub{font-size:19px;color:var(--soft);margin-bottom:6px}
+.meta{font-size:15px;color:var(--soft);margin:0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:10px;font-size:15px}
+nav a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--lead)}
+.core{border:1px solid var(--line);background:var(--tint);border-radius:14px;padding:18px 22px;margin:22px 0 0;font-size:19px;font-weight:500;max-width:none}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px;position:relative}
+.st{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;border-radius:16px;padding:18px 18px 16px;color:#fff;min-height:190px;position:relative;transition:transform .15s}
+.st:hover{transform:translateY(-2px)}
+.st:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.st[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+.st .n{font-size:44px;font-weight:800;line-height:1}
+.st .t{font-size:19px;font-weight:700;line-height:1.45}
+.st .q{font-size:14.5px;opacity:.95;line-height:1.6}
+.st .qs{margin-top:auto;font-size:13.5px;opacity:.9}
+.st:not(:last-child)::after{content:"";position:absolute;left:-12px;top:50%;width:0;height:0;border-block:9px solid transparent;border-right:10px solid var(--line);transform:translateY(-50%)}
+.s1{background:var(--p1)}.s2{background:var(--p2)}.s3{background:var(--p3)}.s4{background:var(--p4)}
+:root[data-theme=dark] .st,.st{color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .st{color:#0d0d12}}
+:root[data-theme=dark] .st{color:#0d0d12}
+.detail{border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-top:14px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:26px}
+.detail h4{margin:0 0 6px;font-size:17px}
+ol{list-style-type:persian}
+.detail ol{margin:0;padding-inline-start:22px}
+.detail li{margin-bottom:4px}
+.go{display:inline-block;margin-top:10px;font-weight:700;color:var(--lead);text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:22px;margin-top:8px}
+.stat b{display:block;font-size:clamp(28px,3vw,38px);font-weight:800;line-height:1.2;white-space:nowrap}
+.stat span{font-size:14.5px;color:var(--soft)}
+.tag{font-size:13px;color:var(--soft)}
+.sec{border-top:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.badge{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:28px;font-weight:800;flex:none}
+:root[data-theme=dark] .badge{color:#0d0d12}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .badge{color:#0d0d12}}
+.qbox{border-inline-start:5px solid var(--c,var(--lead));background:var(--tint);border-radius:0 12px 12px 0;padding:14px 20px;margin:10px 0 20px}
+.qbox ol{margin:0;padding-inline-start:26px}
+.qbox li{margin-bottom:4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:start}
+.eq{direction:ltr;text-align:left;overflow-x:auto;background:var(--tint);border-radius:10px;padding:10px 14px;margin:8px 0 16px}
+.method{font-size:14.5px;color:var(--soft)}
+.method b{color:var(--ink);font-weight:700}
+figure{margin:6px 0 18px}
+figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{font-size:14.5px;color:var(--soft);margin-top:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:var(--tint)}
+td.c{white-space:nowrap;font-weight:700}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 16px}
+.steps li{counter-increment:s;position:relative;padding-inline-start:40px;margin-bottom:10px}
+.steps li::before{content:counter(s);position:absolute;right:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--c,var(--lead));color:#fff;font-size:14px;font-weight:700;display:grid;place-items:center}
+.sub3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 10px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h4{margin:0 0 6px;font-size:17px;color:var(--p3)}
+.card p{font-size:15px;margin:0}
+.svgbox{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--tint)}
+.svgbox svg{width:100%;height:auto;display:block}
+.ref{font-size:14px;direction:ltr;text-align:left;color:var(--soft)}
+.ref li{margin-bottom:4px}
+.ref{list-style-type:decimal}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:900px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.st:nth-child(2)::after{display:none}.detail,.two{grid-template-columns:minmax(0,1fr)}.sub3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.route{grid-template-columns:minmax(0,1fr)}.st::after{display:none}.st{min-height:0}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:500}}
+@media(prefers-reduced-motion:reduce){.st{transition:none}}
+</style>
+
+<header class="band"><div class="wrap">
+<h1>تاثیر تغییرات وضع زناشویی بر تعداد موالید و میزان‌های باروری در ایران</h1>
+<p class="sub">روش پژوهش، دفاع اول رساله دکتری جمعیت‌شناسی</p>
+<p class="meta">استاد راهنما: دکتر فاطمه ترابی · استادان مشاور: دکتر مجید کوششی و دکتر رسول صادقی · دانشکده علوم اجتماعی، دانشگاه تهران</p>
+<p class="core">پرسش محوری: اگر زنان هرگز ازدواج‌نکرده، مطلقه و بیوه همسردار بودند، موالید و باروری کشور چه اندازه بیشتر می‌بود؟</p>
+<div class="route" id="route" role="group" aria-label="چهار بخش روش"></div>
+<div class="detail" id="detail" aria-live="polite"></div>
+</div></header>
+
+<nav><div class="wrap"><a href="#problem">مساله</a><a href="#data">داده‌ها</a><a href="#p1">بخش اول</a><a href="#p2">بخش دوم</a><a href="#p3">بخش سوم</a><a href="#p4">بخش چهارم</a><a href="#map">پیوند روش و سوال</a><a href="#refs">منابع</a></div></nav>
+
+<section class="band sec" id="problem"><div class="wrap">
+<h2>کاهش ازدواج، کاهش موالید</h2>
+<p>در ایران تقریبا همه موالید درون ازدواج رخ می‌دهد. پس باروری کشور از دو راه تغییر می‌کند: زنان همسردار کمتر فرزند بیاورند (سازوکار رفتاری)، یا سهم زنان همسردار کم شود (سازوکار ساختاری). بیشتر پژوهش‌های داخلی راه اول را سنجیده‌اند. این رساله راه دوم را می‌سنجد و آن را به سه گروه هرگز ازدواج‌نکرده، مطلقه و بیوه می‌شکند.</p>
+<div class="stats">
+<div class="stat"><b>۸٫۶ ← ۵٫۱</b><span>نرخ ازدواج در هزار نفر، ۱۳۹۵ تا ۱۴۰۴</span></div>
+<div class="stat"><b>۶۵٫۴ ← ۳۸٫۳</b><span>نرخ باروری عمومی در هزار زن، ۱۳۹۶ تا ۱۴۰۴</span></div>
+<div class="stat"><b>۶٫۷ میلیون</b><span>زن هرگز ازدواج‌نکرده ۱۵ تا ۴۹ ساله، ۱۴۰۴</span></div>
+<div class="stat"><b>۱٫۶۵ میلیون</b><span>زن مطلقه و بیوه ۱۵ تا ۴۹ ساله، ۱۴۰۴</span></div>
+</div>
+<figure style="margin-top:22px"><img src="img/trends.png" alt="روند کشوری نرخ ازدواج، نرخ باروری عمومی و میانگین سن ازدواج زنان، ۱۳۹۵ تا ۱۴۰۴" loading="lazy"><figcaption>روند کشوری ازدواج و باروری، ۱۳۹۵ تا ۱۴۰۴ (توصیفی). منبع: سازمان ثبت احوال کشور.</figcaption></figure>
+</div></section>
+
+<section class="band sec" id="data"><div class="wrap">
+<h2>داده‌ها</h2>
+<p>همه داده‌ها تجمعی و ثبتی‌اند و از سازمان ثبت احوال کشور و مرکز آمار ایران گرفته شده‌اند. برای آزمون مرگ‌ومیر از جدول عمر سازمان ملل (۲۰۲۴) نیز استفاده می‌شود.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>داده</th><th>سطح</th><th>سال‌ها</th><th>بخش</th></tr></thead><tbody id="dataT"></tbody></table></div>
+</div></section>
+
+<section class="band sec" id="p1" style="--c:var(--p1)"><div class="wrap">
+<div class="head"><div class="badge s1">۱</div><h2>بخش اول: سهم وضع زناشویی در تغییر باروری</h2></div>
+<div class="qbox"><ol start="1" id="q1"></ol></div>
+<div class="two"><div>
+<p>باروری هر گروه سنی به دو بخش شکسته می‌شود: فرزندآوری زنان همسردار و سهم زنان همسردار از کل زنان آن سن. فرزندآوری همسردارها به سه رتبه تولد و تعداد زنان به چهار وضع زناشویی تفکیک می‌شود. پس هفت عامل داریم: سه عامل رفتاری و چهار عامل ساختاری.</p>
+<div class="eq">$$ASFR_x=\big(r_{x,1}+r_{x,2}+r_{x,3}\big)\,\frac{M_x}{M_x+N_x+D_x+V_x},\qquad TFR=5\sum_x ASFR_x$$</div>
+<p>هر عامل یک بار تغییر داده می‌شود و بقیه ثابت می‌مانند. چون ترتیب تغییر دادن روی نتیجه اثر دارد، اثر هر عامل روی همه ۵۰۴۰ ترتیب ممکن میانگین گرفته می‌شود. این میانگین همان ارزش شپلی است و جمع سهم‌ها دقیقا برابر تغییر کل می‌شود.</p>
+<div class="eq">$$C_k=\sum_{S\subseteq F\setminus\{k\}}\frac{|S|!\,(7-|S|-1)!}{7!}\Big[f(S\cup\{k\})-f(S)\Big],\qquad \sum_{k=1}^{7}C_k=\Delta TFR$$</div>
+</div><div>
+<ol class="steps">
+<li>محاسبه هفت عامل برای کشور و ۳۱ استان در سال‌های ۱۴۰۲ تا ۱۴۰۴</li>
+<li>تجزیه تغییر برای هر جفت سال و کل دوره</li>
+<li>جمع سه سهم رفتاری و چهار سهم ساختاری</li>
+<li>دسته‌بندی استان‌ها بر پایه بخش غالب</li>
+</ol>
+<p class="method"><b>روش:</b> استانداردسازی و تجزیه داس‌گوپتا (۱۹۹۳) با ارزش شپلی (۱۹۵۳)<br><b>خروجی:</b> سهم هر عامل از تغییر باروری کل رتبه ۱ تا ۳</p>
+</div></div>
+</div></section>
+
+<section class="band sec" id="p2" style="--c:var(--p2)"><div class="wrap">
+<div class="head"><div class="badge s2">۲</div><h2>بخش دوم: سقف ایستای باروری و موالید از دست‌رفته</h2></div>
+<div class="qbox"><ol start="8" id="q2"></ol></div>
+<div class="two"><div>
+<p>فرض می‌شود هر زن بی‌همسر به اندازه زن همسردار هم‌سن خود فرزند بیاورد. باروری نکاحی هر گروه سنی بر تعداد زنان هرگز ازدواج‌نکرده، مطلقه و بیوه همان سن اعمال می‌شود. فاصله باروری نکاحی کل و باروری کل، باروری از دست‌رفته است و به سه گروه تقسیم می‌شود.</p>
+<div class="eq">$$MFR-TFR=5\sum_x q_{N,x}\,r_x+5\sum_x q_{D,x}\,r_x+5\sum_x q_{V,x}\,r_x$$</div>
+<p>این عدد سقف است، چون همه زنان یک‌باره ازدواج نمی‌کنند. محاسبه در دو حالت (۱۵ تا ۴۹ و ۲۰ تا ۴۹ ساله) انجام می‌شود و برای هرگز ازدواج‌نکرده‌ها برآورد دقیق‌تری با باروری رتبه اول هم گزارش می‌شود. برآورد واقع‌بینانه و زمان‌مند همین پرسش در بخش چهارم می‌آید.</p>
+<p class="method"><b>روش:</b> اعمال باروری نکاحی بر زنان بی‌همسر (سقف ایستا)<br><b>خروجی:</b> باروری و موالید از دست‌رفته به وضع زناشویی، سن و استان</p>
+</div>
+<figure><img src="img/unmarried.png" alt="زنان بی‌همسر ۱۵ تا ۴۹ ساله به سن و وضع زناشویی، ۱۴۰۴" loading="lazy"><figcaption>زنان بی‌همسر ۱۵ تا ۴۹ ساله به سن و وضع زناشویی، ۱۴۰۴ (توصیفی).</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band sec" id="p3" style="--c:var(--p3)"><div class="wrap">
+<div class="head"><div class="badge s3">۳</div><h2>بخش سوم: اثر ازدواج کی، کجا و از چه راهی ظاهر می‌شود</h2></div>
+<div class="qbox"><ol start="12" id="q3"></ol></div>
+<div class="sub3">
+<div class="card"><h4>الف) زمان و اندازه</h4><p>تولدهای هر استان با ازدواج یک تا چهار سال قبل همان استان سنجیده می‌شود. هر استان فقط با خودش مقایسه می‌شود و کاهش مشترک همه استان‌ها در هر سال کنار می‌رود.</p></div>
+<div class="card"><h4>ب) مکان</h4><p>شباهت استان‌های همسایه، اثر ازدواج همسایه‌ها و مقایسه شهرستان‌های داخل هر استان.</p></div>
+<div class="card"><h4>ج) سازوکار</h4><p>تاخیر ازدواج تولدها را فقط عقب می‌اندازد (جبران) یا تعدادشان را کم می‌کند (قطع)؟</p></div>
+</div>
+<h3>الف) تاخیر و اندازه اثر ازدواج</h3>
+<div class="eq">$$GFR_{it}=\alpha_i+\lambda_t+\sum_{k=1}^{4}\beta_k\,MR_{i,t-k}+\gamma_1A_{it}+\gamma_2DR_{it}+\varepsilon_{it},\qquad \theta=\sum_{k=1}^{4}\beta_k$$</div>
+<p>$GFR$ نرخ باروری عمومی، $MR$ نرخ ازدواج، $A$ میانگین سن ازدواج زنان و $DR$ نرخ طلاق است. $\alpha_i$ اثر ثابت استان و $\lambda_t$ اثر ثابت سال است. اثر تجمعی $\theta$ نشان می‌دهد یک واحد کاهش پایدار ازدواج در مجموع چند تولد کم می‌کند. سپس موالید ضدواقع «ازدواج در سطح ۱۳۹۵» محاسبه و با ۹۹۹ بار نمونه‌گیری دوباره استان‌ها بازه اطمینان ساخته می‌شود.</p>
+<p class="method"><b>روش:</b> رگرسیون پانلی با تاخیر توزیعی و اثرات ثابت استان و سال (وولدریج، ۲۰۱۰)، خودگردان‌سازی خوشه‌ای (کامرون و همکاران، ۲۰۰۸)، انقباض بیز تجربی برای شیب هر استان</p>
+<h3>ب) خوشه‌بندی جغرافیایی و شهرستان‌ها</h3>
+<div class="two"><div>
+<p>شاخص موران می‌پرسد آیا استان‌های همسایه عددهای شبیه دارند. برای هر استان فاصله خودش و میانگین همسایه‌هایش از میانگین کشور در هم ضرب و روی همه استان‌ها جمع می‌شود. همسایگی از مرز مشترک تعریف شده است.</p>
+<div class="eq">$$I=\frac{n}{\sum_i\sum_j w_{ij}}\cdot\frac{\sum_i\sum_j w_{ij}(x_i-\bar x)(x_j-\bar x)}{\sum_i(x_i-\bar x)^2}$$</div>
+</div><div>
+<p>سپس آزموده می‌شود که آیا ازدواج استان‌های همسایه هم بر باروری یک استان اثر دارد. در پایان، شهرستان‌های داخل هر استان با رگرسیون وزنی و بدون متغیر کنترل مقایسه می‌شوند.</p>
+<div class="eq">$$GFR_i=a+b\,PM_i+c\,(WPM)_i+e_i,\qquad Y_{ct}=\alpha_{p}+\delta_t+\beta\,PM_{ct}+e_{ct}$$</div>
+<p class="method"><b>روش:</b> شاخص موران سراسری و محلی (موران، ۱۹۵۰؛ آنسلین، ۱۹۹۵)، مدل وقفه فضایی متغیر توضیحی، رگرسیون حداقل مربعات وزنی شهرستانی</p>
+</div></div>
+<h3>ج) جبران یا قطع</h3>
+<div class="two"><div>
+<ol class="steps">
+<li>میانگین سن ازدواج نخست هر استان با روش هاجنال</li>
+<li>باروری هر رتبه و نسبت پیشرفت از فرزند اول به دوم و از دوم به سوم</li>
+<li>فاصله میان رتبه‌ها از تفاوت میانگین سن مادر</li>
+<li>شاخص ترکیبی جبران و قطع از ترکیب استانداردشده پیشرفت و فاصله</li>
+<li>رگرسیون فاصله و پیشرفت روی میانگین سن ازدواج</li>
+</ol>
+<div class="eq">$$P_{12}=\frac{TFR_2}{TFR_1},\quad G_{12}=MAC_2-MAC_1,\quad CTI=\tfrac12\big[(z_{P_{12}}-z_{G_{12}})+(z_{P_{23}}-z_{G_{23}})\big]$$</div>
+<div class="eq">$$G_k=\alpha+\beta_k\,SMAM+\delta_t+\varepsilon,\qquad P_k=\alpha+\gamma_k\,SMAM+\delta_t+\varepsilon$$</div>
+</div><div>
+<div class="scroll"><table><thead><tr><th>$\beta$ (فاصله)</th><th>$\gamma$ (پیشرفت)</th><th>داوری</th></tr></thead><tbody>
+<tr><td>منفی</td><td>نزدیک صفر</td><td>جبران: اثر موقت (تمپو)</td></tr>
+<tr><td>نزدیک صفر</td><td>منفی</td><td>قطع: اثر پایدار (کوانتم)</td></tr>
+<tr><td>منفی</td><td>منفی</td><td>ترکیبی</td></tr></tbody></table></div>
+<p class="method" style="margin-top:10px"><b>روش:</b> چارچوب تمپو و کوانتم (بونگارت و فینی، ۱۹۹۸)، نسبت پیشرفت رتبه، تجزیه نسبت همسردار وزن‌دار و باروری نکاحی</p>
+<figure><img src="img/ppr.png" alt="نسبت پیشرفت رتبه دوره‌ای، کشور ۱۴۰۰ تا ۱۴۰۴ و استان‌ها ۱۴۰۴" loading="lazy"><figcaption>نسبت پیشرفت رتبه دوره‌ای (توصیفی).</figcaption></figure>
+</div></div>
+</div></section>
+
+<section class="band sec" id="p4" style="--c:var(--p4)"><div class="wrap">
+<div class="head"><div class="badge s4">۴</div><h2>بخش چهارم: مدل ماتریسی چندحالته و سناریوهای آینده</h2></div>
+<div class="qbox"><ol start="20" id="q4"></ol></div>
+<div class="two"><div>
+<p>یک زن در طول زندگی میان چهار وضعیت جابه‌جا می‌شود. برای هر سن، احتمال رفتن از هر وضعیت به وضعیت دیگر در یک سال و فرزندآوری زنان همسردار در یک ماتریس قرار می‌گیرد. با این ماتریس جمعیت سال‌به‌سال جلو برده می‌شود.</p>
+<div class="eq">$$Q_a=\begin{pmatrix}-f_a&f_a&0&0\\0&-(d_a+w_a)&d_a&w_a\\0&\rho_{D,a}&-\rho_{D,a}&0\\0&\rho_{V,a}&0&-\rho_{V,a}\end{pmatrix},\qquad P_a=e^{Q_a}$$</div>
+<div class="eq">$$\mathbf n(t+1)=\mathbf A\,\mathbf n(t),\qquad \mathbf A\mathbf w=\lambda\mathbf w,\qquad r=\ln\lambda$$</div>
+</div>
+<div class="svgbox"><svg viewBox="0 0 520 380" role="img" aria-label="نمودار چهار وضعیت زناشویی و جریان‌های میان آن‌ها">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g style="color:var(--soft)" stroke="currentColor" stroke-width="2.2" fill="none" marker-end="url(#ar)">
+<path d="M390 92 V150"/><path d="M318 186 L190 118"/><path d="M190 140 L318 206"/><path d="M318 228 L190 296"/><path d="M190 318 L318 250"/>
+</g>
+<g font-family="Vazirmatn,Tahoma" text-anchor="middle">
+<rect x="300" y="24" width="180" height="66" rx="16" fill="var(--bg)" stroke="var(--p4)" stroke-width="2.5"/><text x="390" y="64" font-size="18" font-weight="700" fill="var(--p4)">هرگز ازدواج‌نکرده</text>
+<rect x="320" y="152" width="160" height="88" rx="16" fill="var(--p4)"/><text x="400" y="192" font-size="20" font-weight="800" fill="var(--bg)">همسردار</text><text x="400" y="220" font-size="13" fill="var(--bg)">تنها وضعیت فرزندآوری</text>
+<rect x="30" y="86" width="160" height="66" rx="16" fill="var(--bg)" stroke="var(--p4)" stroke-width="2.5"/><text x="110" y="126" font-size="18" font-weight="700" fill="var(--p4)">مطلقه</text>
+<rect x="30" y="282" width="160" height="66" rx="16" fill="var(--bg)" stroke="var(--p4)" stroke-width="2.5"/><text x="110" y="322" font-size="18" font-weight="700" fill="var(--p4)">بیوه</text>
+<g font-size="14" fill="var(--ink)" style="paint-order:stroke;stroke:var(--tint);stroke-width:5px">
+<text x="455" y="126">ازدواج نخست</text><text x="268" y="128">طلاق</text><text x="236" y="196">ازدواج مجدد</text><text x="228" y="252">بیوگی</text><text x="268" y="326">ازدواج مجدد</text></g>
+</g></svg>
+<p class="tag" style="margin:6px 6px 0">ازدواج مجدد مطلقه و بیوه جدا ثبت نمی‌شود و با نسبت $\kappa$ تقسیم می‌شود: $\rho_D=\rho\,\frac{D+V}{D+\kappa V}$ و $\rho_V=\kappa\rho_D$. سه حالت $\kappa=1$، $0.5$ و $2$ و مدل سه‌حالته آزموده می‌شود.</p></div>
+</div>
+<h3>چهار خروجی مدل</h3>
+<div class="sub3" style="grid-template-columns:repeat(auto-fit,minmax(15em,1fr))">
+<div class="card"><h4 style="color:var(--p4)">نرخ رشد ذاتی</h4><p>اگر نرخ‌های امروز ثابت بمانند، جمعیت در بلندمدت با چه آهنگی رشد می‌کند؟ با مدل فقط سنی (لسلی) مقایسه می‌شود.</p></div>
+<div class="card"><h4 style="color:var(--p4)">حساسیت و کشش</h4><p>یک درصد تغییر در کدام نرخ و کدام سن بیشترین اثر را دارد؟ $e_\theta=\frac{\theta}{\lambda}\frac{\partial\lambda}{\partial\theta}$</p></div>
+<div class="card"><h4 style="color:var(--p4)">نگاه به گذشته</h4><p>تغییر نرخ رشد ۱۴۰۲ تا ۱۴۰۴ میان شش نوع نرخ تقسیم می‌شود. $\Delta\lambda\approx\sum(\theta^{1404}-\theta^{1402})\frac{\partial\lambda}{\partial\theta}\big|_{\bar\theta}$</p></div>
+<div class="card"><h4 style="color:var(--p4)">نگاه به آینده</h4><p>موالید ۱۴۰۵ تا ۱۴۲۰ زیر ده سناریو، با نیمه‌عمر پاسخ، دوز و پاسخ، جمع‌پذیری و بازه مونت‌کارلو.</p></div>
+</div>
+<h3>سناریوها</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>کد</th><th>سناریو</th><th>تعریف</th><th>گروه</th></tr></thead><tbody id="scT"></tbody></table></div>
+<div class="two" style="margin-top:22px"><div>
+<h3 style="margin-top:0">آزمون فرض‌ها</h3>
+<ul><li>سه حالت تقسیم ازدواج مجدد مطلقه و بیوه و مدل سه‌حالته</li><li>الگوی سنی ازدواج مجدد کندتر و تندتر و سطح نصف و دو برابر</li><li>فاصله سنی زوجین ۲ و ۶ سال برای برآورد بیوگی</li><li>جایگزینی مرگ‌ومیر ثبت‌شده با جدول عمر سازمان ملل</li></ul>
+<p class="method"><b>روش:</b> ماتریس چندحالته سن و وضع زناشویی (کسول، ۲۰۰۱)، تحلیل حساسیت و کشش (کسول، ۲۰۱۹)، تجزیه پاسخ جدول عمر (کسول، ۱۹۸۹)، شبیه‌سازی مونت‌کارلو (رفتری و همکاران، ۲۰۱۲)</p>
+</div>
+<figure><img src="img/rates.png" alt="نرخ‌های سالانه ازدواج نخست، طلاق، ازدواج مجدد، بیوگی و باروری نکاحی به سن، ۱۴۰۴" loading="lazy"><figcaption>نرخ‌های ورودی مدل به سن، کشور و ۳۱ استان، ۱۴۰۴ (توصیفی).</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band sec" id="map"><div class="wrap">
+<h2>پیوند روش و سوال</h2>
+<p>ترتیب بخش‌ها از ایستا به پویا و از گذشته به آینده است و هر بخش محدودیتی از بخش پیش را برطرف می‌کند.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>بخش</th><th>سوال‌ها</th><th>روش اصلی</th><th>خروجی</th><th>محدودیتی که بخش بعد برطرف می‌کند</th></tr></thead><tbody id="mapT"></tbody></table></div>
+</div></section>
+
+<section class="band sec" id="refs"><div class="wrap">
+<h2>منابع اصلی روش</h2>
+<ol class="ref">
+<li>Anselin, L. (1995). Local indicators of spatial association—LISA. Geographical Analysis, 27(2), 93–115.</li>
+<li>Bongaarts, J., &amp; Feeney, G. (1998). On the quantum and tempo of fertility. Population and Development Review, 24(2), 271–291.</li>
+<li>Cameron, A. C., Gelbach, J. B., &amp; Miller, D. L. (2008). Bootstrap-based improvements for inference with clustered errors. Review of Economics and Statistics, 90(3), 414–427.</li>
+<li>Caswell, H. (1989). Analysis of life table response experiments I. Ecological Modelling, 46(3–4), 221–237.</li>
+<li>Caswell, H. (2001). Matrix population models (2nd ed.). Sinauer.</li>
+<li>Caswell, H. (2019). Sensitivity analysis: Matrix methods in demography and ecology. Springer.</li>
+<li>Das Gupta, P. (1993). Standardization and decomposition of rates: A user's manual. U.S. Bureau of the Census.</li>
+<li>Hajnal, J. (1953). Age at marriage and proportions marrying. Population Studies, 7(2), 111–136.</li>
+<li>Moran, P. A. P. (1950). Notes on continuous stochastic phenomena. Biometrika, 37(1/2), 17–23.</li>
+<li>Raftery, A. E., et al. (2012). Bayesian probabilistic population projections for all countries. PNAS, 109(35), 13915–13921.</li>
+<li>Shapley, L. S. (1953). A value for n-person games. Contributions to the Theory of Games, 2, 307–317.</li>
+<li>United Nations (2024). World Population Prospects 2024.</li>
+<li>Wooldridge, J. M. (2010). Econometric analysis of cross section and panel data (2nd ed.). MIT Press.</li>
+</ol>
+<footer style="margin-top:24px">جدول‌ها و نمودارهای این صفحه توصیفی‌اند. نتایج تحلیل پس از تایید روش گزارش می‌شود.</footer>
+</div></section>
+
+<script>
+{
+const PF=['p1','p2','p3','p4'];
+const parts=[
+ {n:'۱',t:'سهم وضع زناشویی',q:'ازدواج چه سهمی در کاهش باروری داشته است؟',qs:'سوال ۱ تا ۷',m:'تجزیه هفت‌عاملی داس‌گوپتا با ارزش شپلی',o:'سهم سه عامل رفتاری و چهار عامل ساختاری، کشور و ۳۱ استان',lim:'فقط تغییری را که رخ داده تقسیم می‌کند و نمی‌گوید ظرفیت از دست‌رفته چقدر است',
+  Q:['چه سهمی از تغییر نرخ باروری کل ناشی از تغییر باروری زنان متاهل است؟ (با سه زیرسوال برای رتبه اول، دوم و سوم)','چه سهمی از تغییر نرخ باروری کل ناشی از تغییر ساختار زناشویی زنان است؟','سهم تغییر جمعیت زنان هرگز ازدواج‌نکرده در تغییر نرخ باروری کل چقدر است؟','سهم تغییر جمعیت زنان مطلقه در تغییر نرخ باروری کل چقدر است؟','سهم تغییر جمعیت زنان بیوه در تغییر نرخ باروری کل چقدر است؟','سهم ساختاری و سهم رفتاری در استان‌های مختلف چه تفاوتی دارد؟','استان‌ها بر اساس سهم ساختاری و رفتاری چگونه دسته‌بندی می‌شوند؟']},
+ {n:'۲',t:'سقف ایستا',q:'حداکثر چقدر باروری از دست رفته است؟',qs:'سوال ۸ تا ۱۱',m:'اعمال باروری نکاحی بر زنان بی‌همسر',o:'باروری و موالید از دست‌رفته به وضع زناشویی، سن و استان',lim:'سقف است و زمان و آهنگ واقعی تغییر ازدواج را نمی‌بیند',
+  Q:['اگر زنان غیرمتاهل مانند زنان متاهل هم‌سن خود فرزند می‌آوردند، نرخ باروری کل چه اندازه افزایش می‌یافت؟','موالید بالقوه هر یک از گروه‌های هرگز ازدواج‌نکرده، مطلقه و بیوه چقدر است؟','باروری بالقوه در کدام گروه‌های سنی بیشتر است؟','باروری بالقوه در استان‌های مختلف چه تفاوتی دارد؟']},
+ {n:'۳',t:'زمان، مکان و سازوکار',q:'اثر ازدواج کی، کجا و از چه راهی ظاهر می‌شود؟',qs:'سوال ۱۲ تا ۱۹',m:'پانل با تاخیر توزیعی، موران و مدل فضایی، رگرسیون شهرستانی، شاخص‌های رتبه‌ای',o:'تاخیر و اندازه اثر، موالید ضدواقع ۱۳۹۵، تفاوت مکانی، جبران یا قطع',lim:'اثر را در گذشته می‌سنجد و نمی‌گوید کدام جریان زناشویی در آینده اثرگذارتر است',
+  Q:['آیا در استان‌هایی که میانگین سن ازدواج بالاتر است، فاصله میان رتبه‌های تولد کوتاه‌تر است؟','آیا در استان‌هایی که میانگین سن ازدواج بالاتر است، نسبت کمتری از مادران به فرزند بعدی می‌رسند؟','تاخیر ازدواج بیشتر زمان‌بندی تولدها را تغییر می‌دهد یا تعداد آن‌ها را؟','استان‌ها روی پیوستار شاخص ترکیبی چه جایگاهی دارند؟','تغییر نرخ ازدواج یک استان با چه تاخیری و به چه اندازه بر نرخ باروری عمومی همان استان اثر می‌گذارد؟','اگر نرخ ازدواج هر استان در سطح سال ۱۳۹۵ ثابت مانده بود، موالید سال‌های ۱۳۹۹ تا ۱۴۰۴ چه اندازه بیشتر می‌بود و دامنه عدم‌قطعیت این برآورد چقدر است؟','آیا اثر ازدواج بر موالید در همه استان‌ها یکسان است؟','آیا در شهرستان‌هایی که سهم بیشتری از زنان جوان همسردارند، ترکیب فرزندآوری خانواده‌ها متفاوت است و آیا الگوهای ازدواج و باروری استان‌ها خوشه‌بندی جغرافیایی دارند؟']},
+ {n:'۴',t:'جریان‌ها و آینده',q:'کدام جریان زناشویی اثرگذارتر است و موالید تا ۱۴۲۰ چه می‌شود؟',qs:'سوال ۲۰ تا ۲۴',m:'ماتریس چندحالته کسول، حساسیت و کشش، تجزیه پاسخ جدول عمر، سناریو',o:'نرخ رشد ذاتی، سهم هر نرخ، مسیر موالید در ده سناریو با بازه اطمینان',lim:'–',
+  Q:['با نرخ‌های کنونی ازدواج، طلاق، بیوگی، ازدواج مجدد و باروری نکاحی، نرخ رشد ذاتی جمعیت کشور و استان‌ها چقدر است؟','تغییر نرخ رشد ذاتی میان سال‌های ۱۴۰۲ و ۱۴۰۴ از تغییر کدام نرخ‌ها و کدام سنین ناشی شده است؟','موالید به یک درصد تغییر در کدام نرخ و در کدام گروه سنی حساس‌تر است؟','در سناریوهای افزایش ازدواج، کاهش طلاق و افزایش ازدواج مجدد، موالید کشور و استان‌ها تا سال ۱۴۲۰ چه اندازه و با چه زمان‌بندی تغییر می‌کند؟','اثر سناریوهای زناشویی در مقایسه با تغییر باروری نکاحی چه اندازه است و دامنه عدم‌قطعیت این برآوردها چقدر است؟']}];
+const route=document.getElementById('route'),det=document.getElementById('detail');
+route.innerHTML=parts.map((p,i)=>`<button class="st s${i+1}" type="button" data-i="${i}" aria-pressed="${i==0}"><span class="n">${p.n}</span><span class="t">${p.t}</span><span class="q">${p.q}</span><span class="qs">${p.qs}</span></button>`).join('');
+function show(i){const p=parts[i];const s=[1,8,12,20][i];
+ det.innerHTML=`<div><h4>سوال‌های بخش ${p.n}</h4><ol start="${s}">${p.Q.map(q=>`<li>${q}</li>`).join('')}</ol></div><div><h4>روش</h4><p>${p.m}</p><h4>خروجی</h4><p>${p.o}</p><a class="go" href="#${PF[i]}">رفتن به بخش ${p.n} ←</a></div>`;
+ det.style.borderColor=`var(--${PF[i]})`;
+ route.querySelectorAll('.st').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));}
+route.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)show(+b.dataset.i)});
+show(0);
+['q1','q2','q3','q4'].forEach((id,i)=>{document.getElementById(id).innerHTML=parts[i].Q.map(q=>`<li>${q}</li>`).join('')});
+const data=[['زنان به سن و وضع زناشویی (چهار وضعیت)','استان','۱۴۰۲ تا ۱۴۰۴','۱، ۲، ۳، ۴'],['موالید به سن مادر و رتبه تولد (۱ تا ۳)','استان','۱۴۰۰ تا ۱۴۰۴','۱، ۲، ۳'],['ازدواج، طلاق و موالید، توزیع سنی ازدواج و طلاق','استان','۱۳۹۵ تا ۱۴۰۴','۳، ۴'],['فاصله ازدواج تا فرزند اول و فاصله رتبه‌ها','استان','۱۳۹۹ تا ۱۴۰۴','۳، ۴'],['ازدواج مجدد زنان (جمع کل)','استان','۱۴۰۰ تا ۱۴۰۴','۴'],['وفات به سن و جنس','استان','۱۳۹۰ تا ۱۴۰۴','۴'],['زنان مجرد و متاهل، خانواده‌ها به تعداد فرزند','شهرستان','۱۴۰۰ تا ۱۴۰۳','۳'],['جمعیت به سن و جنس (پیش‌بینی مرکز آمار)','استان','۱۳۹۶ تا ۱۴۰۴','همه'],['جدول عمر تک‌سنی زنان و مردان (سازمان ملل)','کشور','۲۰۲۳ تا ۲۰۲۵','۴، آزمون فرض']];
+document.getElementById('dataT').innerHTML=data.map(r=>`<tr><td data-l="داده">${r[0]}</td><td data-l="سطح">${r[1]}</td><td data-l="سال‌ها" class="c">${r[2]}</td><td data-l="بخش">${r[3]}</td></tr>`).join('');
+const sc=[['S0','پایه','همه نرخ‌ها در سطح میانگین ۱۴۰۲ تا ۱۴۰۴ ثابت','مبنا'],['S1','بازگشت ازدواج نخست به ۱۳۹۵','نرخ ازدواج نخست ۲۰ ساله و بالاتر به سطح ۱۳۹۵','زناشویی'],['S2','ازدواج در سن پایین‌تر','الگوی سنی ازدواج نخست دو سال جلوتر','زناشویی'],['S3','ازدواج ۲۵ تا ۳۴ ساله‌ها','افزایش ازدواج نخست زنان هرگز ازدواج‌نکرده ۲۵ تا ۳۴ ساله','زناشویی'],['S4','کاهش طلاق زودهنگام','کاهش طلاق به اندازه نصف سهم طلاق‌های زیر پنج سال زندگی مشترک','زناشویی'],['S5','افزایش ازدواج مجدد','افزایش ازدواج مجدد زنان مطلقه و بیوه ۲۰ تا ۳۴ ساله','زناشویی'],['S6','ادامه کاهش باروری نکاحی','کاهش پنج‌ساله با آهنگ ۱۴۰۲ تا ۱۴۰۴','مقایسه'],['S7','کوتاه شدن فاصله تا فرزند اول','افزایش باروری نکاحی ۲۰ تا ۲۹ ساله تا سطح ۱۳۹۹','مقایسه'],['S8','ترکیبی زناشویی','S1، S4 و S5 با هم','ترکیبی'],['S9','ترکیبی زناشویی و باروری','S1 و S7 با هم','ترکیبی']];
+document.getElementById('scT').innerHTML=sc.map(r=>`<tr><td data-l="کد" class="c">${r[0]}</td><td data-l="سناریو">${r[1]}</td><td data-l="تعریف">${r[2]}</td><td data-l="گروه">${r[3]}</td></tr>`).join('');
+document.getElementById('mapT').innerHTML=parts.map((p,i)=>`<tr><td data-l="بخش" class="c">${p.n}. ${p.t}</td><td data-l="سوال‌ها" class="c">${p.qs.replace('سوال ','')}</td><td data-l="روش اصلی">${p.m}</td><td data-l="خروجی">${p.o}</td><td data-l="محدودیت">${p.lim}</td></tr>`).join('');
+}
+</script>
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</html>
